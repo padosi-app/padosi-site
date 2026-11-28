@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padosi: meet the neighbourhood before you sign</title>
+  <meta name="description" content="Padosi is a Chrome extension that sits next to flat listings on 99acres, MagicBricks, NoBroker and Housing.com and shows the real walk to the metro, daily needs, greenery from space, air, low ground, noise and sun. In 2D or 3D.">
+  <meta property="og:title" content="Padosi: meet the neighbourhood before you sign">
+  <meta property="og:description" content="The real walk to the metro, daily needs, green from space, air, low ground, noise and sun, next to every flat listing. In 2D or 3D.">
+  <meta property="og:image" content="img/icon.png">
+  <meta name="theme-color" content="#1D1B4B">
+  <link rel="icon" href="img/icon32.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">Padosi</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#checks">What it checks</a>
+      <a href="#three-d">2D and 3D</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-go" data-chrome data-soon="Coming soon" href="#">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1" style="padding-top:48px">
+    <div class="wrap">
+      <div class="hero-head">
+        <h1 id="h1">Meet the neighbourhood before you sign.</h1>
+        <div>
+          <p class="hero-sub">Padosi sits next to flat listings and shows what the ad leaves out: the real walk to the metro, shops on foot, greenery seen from space, air, low ground, noise and sun. On a map, in 2D or 3D.</p>
+          <div class="hero-cta">
+            <a class="btn btn-go" data-chrome href="#">Add Padosi to Chrome</a>
+            <a class="btn btn-quiet" data-notify href="#">Tell me when it's live</a>
+          </div>
+          <p class="hero-note" style="margin-top:12px">Free to use. Works on 99acres, MagicBricks, NoBroker, Housing.com and any listing page.</p>
+        </div>
+      </div>
+
+      <div class="stage" role="region" aria-label="Live map of Powai, Mumbai. Scroll or press 3D to raise the buildings.">
+        <div id="heroMap"></div>
+        <div class="stage-fallback" hidden><div data-iso></div></div>
+        <div class="dim" role="group" aria-label="Map view">
+          <button data-dim="2d" aria-pressed="true">2D</button>
+          <button data-dim="3d" aria-pressed="false">3D</button>
+        </div>
+        <div class="legend">
+          <b>Powai, Mumbai</b>
+          <ul>
+            <li><span class="you"></span>The flat you're looking at</li>
+            <li><span class="ring"></span>5-minute walk</li>
+            <li><span class="ring far"></span>10-minute walk</li>
+            <li><span class="tall"></span>Taller buildings shade bluer</li>
+          </ul>
+        </div>
+        <div class="hint" hidden>Drag to look around</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="claims-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="claims-h">The ad says one thing. Padosi checks.</h2>
+      <p class="sec-p">Listings are written to sell. Padosi reads the claims in the ad and measures them against the map, so you know before the site visit.</p>
+      <div class="claims">
+        <div class="claim">
+          <div class="ad"><small>The ad says</small><q>5 mins from metro station</q></div>
+          <div class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1B4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="truth"><small>Padosi checks</small><b>34 minutes on foot</b> to the nearest metro</div>
+        </div>
+        <div class="claim">
+          <div class="ad"><small>The ad says</small><q>12 km from airport</q></div>
+          <div class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1B4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="truth"><small>Padosi checks</small><b>33 km</b> in a straight line</div>
+        </div>
+        <div class="claim">
+          <div class="ad"><small>The ad says</small><q>Walking distance to school</q></div>
+          <div class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1B4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="truth ok"><small>Padosi checks</small><b>True.</b> 10 minutes on foot</div>
+        </div>
+      </div>
+      <p class="claims-note">An example check. Walking times are estimates from distance.</p>
+    </div>
+  </section>
+
+  <section id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="checks-h">Everything around the flat, on one map.</h2>
+      <p class="sec-p">Open a listing and Padosi builds the report in seconds, from open map data and free satellite photos.</p>
+      <div class="checks">
+        <div class="check"><span class="sign" data-kind="metro" data-color="#6A47F0"></span><div><h3>Getting around</h3><p>Nearest metro, train and bus on foot, the airport by road, and lines still being built.</p></div></div>
+        <div class="check"><span class="sign" data-kind="grocery" data-color="#1D1B4B"></span><div><h3>Daily needs on foot</h3><p>Groceries, chemist, ATM, food and gym, and how many sit inside a 15-minute walk.</p></div></div>
+        <div class="check"><span class="sign" data-kind="school" data-color="#2F6FD6"></span><div><h3>Schools and hospitals</h3><p>The closest ones by walk or drive, so the school run and the night-time emergency are known.</p></div></div>
+        <div class="check"><span class="sign" data-kind="park" data-color="#1E8F55"></span><div><h3>Green, seen from space</h3><p>Real tree and grass cover within 500 m, measured from the newest clear Sentinel-2 photo.</p></div></div>
+        <div class="check"><span class="sign" data-kind="sewage" data-color="#2F6FD6"></span><div><h3>Ground and rain</h3><p>Whether the flat sits lower than the land around it, from elevation data, and how close water and drains are.</p></div></div>
+        <div class="check"><span class="sign" data-kind="industrial" data-color="#D61F5C"></span><div><h3>Noise and nuisances</h3><p>Main roads, railway, flight paths, power lines, landfill and industry nearby.</p></div></div>
+        <div class="check"><span class="sign" data-kind="worship" data-color="#E8711A"></span><div><h3>Air and spiritual places</h3><p>Today's air, the next days and the worst months, plus places of worship nearby, never sorted by religion.</p></div></div>
+        <div class="check"><span class="sign" data-kind="sun" data-color="#E8711A"></span><div><h3>Sun and facing</h3><p>The sun's path over the flat in June and December, against the way the balcony faces.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="three-d" aria-labelledby="dual-h">
+    <div class="wrap dual">
+      <div>
+        <h2 class="sec-h" id="dual-h">2D for the facts. 3D for the feel.</h2>
+        <p class="sec-p">The flat map tells you distances. The 3D view shows what it will be like to live there.</p>
+        <ul>
+          <li>The real shape of the ground, from Copernicus elevation data, with the satellite photo laid over it.</li>
+          <li>Buildings at their mapped heights, or measured from elevation data where nobody has mapped them.</li>
+          <li>Trees placed where the satellite sees dense green, at their real canopy height where it shows.</li>
+          <li>Your building in marigold, lit by the sun as it is right now.</li>
+        </ul>
+      </div>
+      <div class="iso" data-iso data-label="Drawing of the 3D view: walking rings and roads on the ground, buildings and trees standing on it, the flat in marigold"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sites-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="sites-h">Works where you already look.</h2>
+      <p class="sec-p">A small Padosi tab appears on listings by itself. On any other site, click the Padosi button in Chrome's toolbar.</p>
+      <div class="sites"><span>99acres</span><span>MagicBricks</span><span>NoBroker</span><span>Housing.com</span><span class="any">Any listing page, on click</span></div>
+    </div>
+  </section>
+
+  <div class="band" aria-labelledby="priv-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="priv-h">Your house hunt stays yours.</h2>
+      <p class="sec-p">Padosi reads the listing in your browser. There's no account to make, and nothing about you is collected.</p>
+      <div class="promises">
+        <div><h3>Read on your computer</h3><p>The listing is read only when you open it, and the report is built inside your browser.</p></div>
+        <div><h3>No account, no tracking</h3><p>No sign-up, no ads, no analytics. Saved flats stay on your computer.</p></div>
+        <div><h3>Open data, credited</h3><p>OpenStreetMap, Copernicus satellites and elevation, OpenWeather air. Every source is named in the report.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="price-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="price-h">Free for every flat. Pro when you're serious.</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">₹0</div>
+          <ul><li>The full neighbourhood report for any flat</li><li>2D map with every sign and layer</li><li>Claim checks on the ad</li><li>Save and compare up to 3 flats</li></ul>
+          <a class="btn btn-quiet" data-chrome data-soon="Coming soon" href="#">Add to Chrome</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <div class="price"><span data-fill="price30">₹99</span> <small>for 30 days</small></div>
+          <p class="tiny" style="margin:0">or <span data-fill="price365">₹499</span> for a year. Pay once by UPI, no auto-renewal.</p>
+          <ul><li>The 3D view with buildings, trees and sun</li><li>Compare every flat you've checked</li><li>A report to share with family</li><li>New checks first, as they arrive</li></ul>
+          <a class="btn btn-go" href="pricing.html">See Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="card">
+        <h2 class="sec-h" id="close-h">Know the neighbourhood before the site visit.</h2>
+        <a class="btn btn-go" data-chrome href="#" style="background:var(--night)">Add Padosi to Chrome</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./" style="font-size:19px"><img src="img/icon.png" alt="" style="width:28px;height:28px">Padosi</a>
+      <p style="margin:10px 0 0;max-width:30rem">A Chrome extension for flat hunters in India. Map data © OpenStreetMap contributors. Satellite photos and elevation contain modified Copernicus data.</p>
+      <p style="margin:6px 0 0">© <span id="year">2026</span> <span data-fill="business">Padosi</span></p>
+    </div>
+    <div><h4>Padosi</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Policies</h4><ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refund.html">Cancellation and refunds</a></li></ul></div>
+  </div>
+</footer>
+<script src="js/signs.js"></script>
+<script src="js/site.js"></script>
+<script src="js/iso.js"></script>
+<script src="vendor/maplibre-gl-csp.js"></script>
+<script src="js/hero-map.js"></script>
+</body>
+</html>
