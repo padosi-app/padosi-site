@@ -2,7 +2,7 @@
  * ── Edit these, then push. Empty values show a sensible "coming soon" text. ── */
 const PADOSI_SITE = {
   supportEmail: 'vajralabs8@gmail.com',          // e.g. 'hello@padosi.in' (use a Padosi address, not a personal one)
-  place: '',                 // city and state for the Contact page, e.g. 'Bengaluru, Karnataka'
+  place: 'Mumbai, Maharashtra, India', // city and state for the Contact page
   chromeUrl: '',             // Chrome Web Store link once Padosi is listed
   price30: '₹99',            // 30-day Pro pass
   price365: '₹499',          // 1-year Pro pass
