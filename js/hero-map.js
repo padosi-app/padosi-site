@@ -17,8 +17,9 @@
   if (!gl || !window.maplibregl) return showFallback();
 
   // the app's base-map colours
-  const BASE = { land: '#ECEAE3', landuse: '#E6E3DA', water: '#A9CFEE', waterLine: '#8DBDE6', green: '#CFE3C6', wood: '#BFDAB4', casing: '#BDB8AC', road: '#FFFFFF', motorway: '#FFDF9A', rail: '#9AA3AA', label: '#3E4B56', waterLabel: '#2F6F9F' };
-  const HCOL = ['interpolate', ['linear'], ['to-number', ['get', 'render_height'], 5], 0, '#EBDDC6', 10, '#E3D2BA', 18, '#D3CBC2', 35, '#BEC6D2', 70, '#9FB0C8'];
+  const BASE = { land: '#F1EEE6', landuse: '#ECE6DA', water: '#8FC3F2', waterLine: '#6FB0EC', green: '#BFE3B0', wood: '#A9D99A', casing: '#BDB8AC', road: '#FFFFFF', motorway: '#FFDF9A', rail: '#9AA3AA', label: '#3E4B56', waterLabel: '#2F6F9F' };
+  const H = ['min', ['to-number', ['get', 'render_height'], 5], 160];
+  const HCOL = ['interpolate', ['linear'], H, 0, '#F6DCC0', 10, '#F1CDB0', 18, '#DED5F2', 35, '#C8BFF0', 80, '#AFA2E8'];
   const GROUP = { metro: '#6A47F0', rail: '#6A47F0', bus: '#6A47F0', fuel: '#6A47F0', school: '#2F6FD6', college: '#2F6FD6', kindergarten: '#2F6FD6', hospital: '#2F6FD6', clinic: '#2F6FD6', pharmacy: '#1D1B4B', grocery: '#1D1B4B', food: '#1D1B4B', atm: '#1D1B4B', gym: '#1D1B4B', market: '#1D1B4B', post: '#1D1B4B', park: '#1E8F55', playground: '#1E8F55', worship: '#E8711A' };
   const ICON = ['match', ['get', 'class'],
     'railway', ['case', ['in', ['get', 'subclass'], ['literal', ['subway', 'light_rail', 'monorail']]], 'sign-metro', 'sign-rail'],
@@ -94,8 +95,8 @@
     const apply = (v) => {
       t = Math.max(0, Math.min(1, v));
       const e = t * t * (3 - 2 * t);
-      map.setPaintProperty('b3', 'fill-extrusion-height', ['*', ['to-number', ['get', 'render_height'], 5], e]);
-      map.setPaintProperty('b3', 'fill-extrusion-base', ['*', ['to-number', ['get', 'render_min_height'], 0], e]);
+      map.setPaintProperty('b3', 'fill-extrusion-height', ['*', H, e]);
+      map.setPaintProperty('b3', 'fill-extrusion-base', ['*', ['min', ['to-number', ['get', 'render_min_height'], 0], 150], e]);
       map.jumpTo({ pitch: 62 * e, bearing: -28 * e, zoom: 15.4 + 0.9 * e });
       const three = t > 0.5;
       for (const b of buttons) b.setAttribute('aria-pressed', String((b.dataset.dim === '3d') === three));
