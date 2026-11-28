@@ -1,12 +1,13 @@
 /* Padosi website: one place for the details you'll fill in, plus small page behaviours.
  * ── Edit these, then push. Empty values show a sensible "coming soon" text. ── */
 const PADOSI_SITE = {
-  supportEmail: '',          // e.g. 'hello@padosi.in' (use a Padosi address, not a personal one)
+  supportEmail: 'vajralabs8@gmail.com',          // e.g. 'hello@padosi.in' (use a Padosi address, not a personal one)
   place: '',                 // city and state for the Contact page, e.g. 'Bengaluru, Karnataka'
   chromeUrl: '',             // Chrome Web Store link once Padosi is listed
   price30: '₹99',            // 30-day Pro pass
   price365: '₹499',          // 1-year Pro pass
   businessName: 'Padosi',    // the name customers see on payments
+  maker: 'Vajra Labs',       // the studio behind Padosi
   updated: '22 November 2026',
 };
 
@@ -19,6 +20,7 @@ const PADOSI_SITE = {
     price30: C.price30,
     price365: C.price365,
     business: C.businessName,
+    maker: C.maker,
     updated: C.updated,
   };
   for (const el of document.querySelectorAll('[data-fill]')) {
