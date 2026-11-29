@@ -39,14 +39,16 @@
     for (let i = 0; i < 26; i++) items.push({ k: 't', x: 3.6 + rnd() * 8, y: 27.6 + rnd() * 8.8, h: 1.6 + rnd() * 1.2 });
     for (let i = 0; i < 14; i++) items.push({ k: 't', x: 0.5 + rnd() * 39, y: [11.2, 21.8, 31.6][i % 3] + rnd() * 0.6, h: 1.4 + rnd() });
     items.sort((a, b) => a.x + a.y - (b.x + b.y));
-    const HC = (h) => (h > 12 ? '#9FB0C8' : h > 7 ? '#BEC6D2' : h > 3.5 ? '#D3CBC2' : '#E3D2BA');
+    // the 3D view's paints (MOTION.md): white, lavender, sky, mint, blush, blue-grey, one per building
+    const PAINT = ['#FFFFFF', '#D3CBFF', '#BCD8FA', '#C0EBD2', '#FAC6D6', '#D2DAEA'];
+    const HC = (it) => PAINT[Math.floor(it.x * 7 + it.y * 13) % 6];
     for (const it of items) {
       if (it.k === 't') {
         const [x, y] = P(it.x, it.y, 0), [tx, ty] = P(it.x, it.y, it.h);
         out.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#6E5236" stroke-width="2"/><circle cx="${tx.toFixed(1)}" cy="${(ty - 3).toFixed(1)}" r="${(5 + it.h * 1.4).toFixed(1)}" fill="#3C7F35"/><circle cx="${(tx - 2).toFixed(1)}" cy="${(ty - 5).toFixed(1)}" r="${(2.4 + it.h * 0.6).toFixed(1)}" fill="#5E9E45"/>`);
         continue;
       }
-      const { x, y, w, d, h } = it, col = it.flat ? '#FFB627' : HC(h);
+      const { x, y, w, d, h } = it, col = it.flat ? '#FFB627' : HC(it);
       out.push(`<polygon points="${pts([P(x, y + d), P(x + w, y + d), P(x + w, y + d, h), P(x, y + d, h)])}" fill="${shade(col, 0.82)}"/>`);
       out.push(`<polygon points="${pts([P(x + w, y), P(x + w, y + d), P(x + w, y + d, h), P(x + w, y, h)])}" fill="${shade(col, 0.68)}"/>`);
       out.push(`<polygon points="${pts([P(x, y, h), P(x + w, y, h), P(x + w, y + d, h), P(x, y + d, h)])}" fill="${col}"/>`);
